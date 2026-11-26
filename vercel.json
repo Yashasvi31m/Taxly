@@ -1,4 +1,9 @@
 {
+  "framework": null,
   "outputDirectory": "public",
-  "functions": { "api/ai.js": { "maxDuration": 30 } }
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 30
+    }
+  }
 }
