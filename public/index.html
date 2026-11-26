@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taxly v2 — AI tax planning for Indian taxpayers</title>
+  <meta name="description" content="Year-round, AI-guided tax planning for Indian salaried taxpayers. FY 2026-27.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%235B4CF5'/><path d='M12 4v16M16 7H10.5a2.5 2.5 0 0 0 0 5h3a2.5 2.5 0 0 1 0 5H8' stroke='white' stroke-width='2' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" data-go="landing">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      Taxly <span class="badge">v2 · AI</span>
+    </div>
+    <div class="row">
+      <span class="pill" id="ai-status" title="Which AI model powers Taxly"><span class="dot"></span><span>Checking AI…</span></span>
+      <button class="btn btn-ghost small" data-go="plan" id="nav-plan">My plan</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ LANDING ============ -->
+  <section id="page-landing" class="page">
+    <div class="hero">
+      <span class="ai-tag">✦ Now with AI · FY 2026-27</span>
+      <h1 class="mt">Plan your tax in 10 seconds.<br>Understand it with AI.</h1>
+      <p class="lead">Taxly turns tax from a once-a-year deadline into a year-round habit: instant estimates, a Tax Score, and an AI assistant that explains your numbers in plain language.</p>
+      <div class="row wrap" style="justify-content:center">
+        <button class="btn btn-primary btn-lg" data-go="estimator">Start tax planner →</button>
+        <button class="btn btn-outline btn-lg" id="btn-landing-upload">📄 Auto-fill from Form 16</button>
+      </div>
+      <p class="xs muted mt">No signup · Your data stays in your browser · Free</p>
+    </div>
+    <div class="grid3 features">
+      <div class="card feature"><div class="icon">⚡</div><h3>Instant estimate</h3><p class="small muted">Both regimes calculated with FY 2026-27 slabs, and the cheaper one picked for you.</p></div>
+      <div class="card feature"><div class="icon">✦</div><h3>AI that explains</h3><p class="small muted">Ask "why is my tax this high?" and get answers grounded in your own numbers.</p></div>
+      <div class="card feature"><div class="icon">📄</div><h3>Upload, don't type</h3><p class="small muted">Drop in a Form 16 or payslip and AI fills your profile in seconds.</p></div>
+      <div class="card feature"><div class="icon">💬</div><h3>Life changes, in words</h3><p class="small muted">"Got a raise to 18L and moved to a ₹30k flat" updates your plan instantly.</p></div>
+      <div class="card feature"><div class="icon">🎯</div><h3>Tax Score</h3><p class="small muted">See how close you are to the lowest tax you can legally pay, and what moves the needle.</p></div>
+      <div class="card feature"><div class="icon">📅</div><h3>Year-round</h3><p class="small muted">Monthly TDS view and upcoming deadlines so you plan early, not in March.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ ESTIMATOR ============ -->
+  <section id="page-estimator" class="page hidden">
+    <div class="card narrow center">
+      <button class="back" data-go="landing">← Back</button>
+      <h2>Quick tax estimator</h2>
+      <p class="muted mb">Three details. Ten seconds.</p>
+      <label class="field">
+        <span>Annual gross salary</span>
+        <div class="big-value" id="est-salary-label">₹12,00,000</div>
+        <input type="range" id="est-salary" min="300000" max="5000000" step="50000" value="1200000">
+        <div class="row between xs muted"><span>₹3L</span><span>₹50L+</span></div>
+      </label>
+      <div class="grid2">
+        <label class="field"><span>Age</span>
+          <select class="input" id="est-age"><option value="gen">Below 60</option><option value="sen">60 – 80</option><option value="sup">Above 80</option></select>
+        </label>
+        <label class="field"><span>City</span>
+          <select class="input" id="est-city"><option value="metro">Metro (Delhi, Mumbai, Kolkata, Chennai)</option><option value="nonmetro">Non-metro</option></select>
+        </label>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="btn-estimate">Calculate my tax</button>
+      <p class="xs muted mt">Indicative estimate. Your full plan compares both regimes with your deductions.</p>
+    </div>
+  </section>
+
+  <!-- ============ QUICK RESULT ============ -->
+  <section id="page-quick" class="page hidden">
+    <div class="narrow">
+      <button class="back" data-go="estimator">← Back</button>
+      <h2 class="center">Your estimated tax</h2>
+      <div class="grid2 mt">
+        <div class="card"><div class="stat-label">Tax payable</div><div class="stat-value" id="q-tax">₹0</div><div class="stat-sub" id="q-regime"></div></div>
+        <div class="card stat-card good"><div class="stat-label">Saved by best regime</div><div class="stat-value" id="q-saved">₹0</div><div class="stat-sub" id="q-saved-sub"></div></div>
+      </div>
+      <div class="card center mt">
+        <div class="stat-label">Tax Score</div>
+        <div class="ring" id="q-ring"><div><div><b id="q-score">0</b><div class="xs muted">/ 100</div></div></div></div>
+        <p class="small muted" id="q-score-text"></p>
+        <button class="btn btn-primary btn-lg btn-block mt" data-go="profile">Improve my score →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section id="page-profile" class="page hidden">
+    <div class="narrow">
+      <button class="back" data-go="quick">← Back</button>
+      <h2>Complete your tax profile</h2>
+      <p class="muted">Add details your way: upload a document, describe it in words, or fill the sections below.</p>
+
+      <div class="card ai-panel mt" id="ai-fill">
+        <span class="ai-tag">✦ AI auto-fill</span>
+        <div class="tabs">
+          <button class="tab active" data-tab="upload">📄 Upload document</button>
+          <button class="tab" data-tab="words">💬 Describe in words</button>
+        </div>
+        <div data-pane="upload">
+          <label class="drop" id="drop">
+            <input type="file" id="file-input" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
+            <div style="font-size:1.8rem">📄</div>
+            <div class="bold">Drop your Form 16 or payslip</div>
+            <div class="xs muted">PDF or image, up to 3 MB. PAN and personal IDs are ignored.</div>
+          </label>
+        </div>
+        <div data-pane="words" class="hidden">
+          <textarea class="input" id="words-input" rows="3" placeholder="e.g. My CTC is 16 lakh, I pay 22k rent in Pune, have 60k in PPF and a 15k health policy"></textarea>
+          <button class="btn btn-primary mt" id="btn-words">Update my profile</button>
+        </div>
+        <div id="fill-result"></div>
+      </div>
+
+      <div class="row between mt2 mb small"><span class="bold">Profile strength</span><span class="muted" id="progress-text">1 of 5 completed</span></div>
+      <div class="progress mb"><div id="progress-bar" style="width:20%"></div></div>
+
+      <div id="sections"></div>
+
+      <button class="btn btn-primary btn-lg btn-block mt" data-go="plan">See my optimised plan →</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section id="page-plan" class="page hidden">
+    <button class="back no-print" data-go="profile">← Edit profile</button>
+    <div class="row between wrap">
+      <div><span class="eyebrow" id="plan-fy">FY 2026-27</span><h2>Your optimised tax plan</h2></div>
+      <button class="btn btn-outline no-print" onclick="window.print()">⬇ Download summary</button>
+    </div>
+
+    <div class="grid3 mt">
+      <div class="card"><div class="stat-label">Tax payable</div><div class="stat-value" id="p-tax">₹0</div><div class="stat-sub" id="p-rate"></div></div>
+      <div class="card stat-card good"><div class="stat-label">You can still save</div><div class="stat-value" id="p-further">₹0</div><div class="stat-sub" id="p-further-sub"></div></div>
+      <div class="card center"><div class="stat-label">Tax Score</div>
+        <div class="ring" id="p-ring" style="width:96px;height:96px"><div style="width:76px;height:76px"><div><b id="p-score">0</b></div></div></div>
+        <div class="xs muted" id="p-score-parts"></div>
+      </div>
+    </div>
+
+    <div class="card ai-panel mt2" id="ai-plan">
+      <div class="row between"><span class="ai-tag">✦ Your AI tax plan</span><button class="btn btn-ghost small no-print" id="btn-regen">↻ Regenerate</button></div>
+      <h3 class="mt" id="ai-headline"></h3>
+      <p class="muted mt" id="ai-summary"></p>
+      <div class="grid2 mt" id="ai-cards"></div>
+    </div>
+
+    <h3 class="mt2">Old vs new regime</h3>
+    <div class="grid2 mt" id="regimes"></div>
+
+    <div class="card mt2 no-print" id="whatif">
+      <span class="ai-tag">✦ What-if simulator</span>
+      <h3 class="mt">What if…?</h3>
+      <p class="small muted">Describe any change. Taxly recalculates both regimes before you commit.</p>
+      <div class="row wrap mt" id="whatif-chips"></div>
+      <div class="row mt"><input class="input grow" id="whatif-input" placeholder="What if I get a 25% hike and start paying 30k rent?"><button class="btn btn-primary" id="btn-whatif">Simulate</button></div>
+      <div id="whatif-result"></div>
+    </div>
+
+    <div class="grid2 mt2">
+      <div class="card">
+        <h3>Month by month</h3>
+        <div class="stat-value mt" id="p-monthly">₹0</div>
+        <div class="stat-sub">expected tax deducted (TDS) from each month's salary</div>
+        <p class="small muted mt" id="p-months-left"></p>
+      </div>
+      <div class="card">
+        <h3>Upcoming dates</h3>
+        <ul class="timeline mt" id="deadlines"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Taxly by Yashasvi Mahajan · Estimates for resident individuals, FY 2026-27, for education and planning, not professional tax advice.
+</footer>
+
+<!-- Chat -->
+<button class="chat-fab" id="chat-fab">✦ Ask Taxly</button>
+<div class="chat hidden" id="chat" role="dialog" aria-label="Ask Taxly">
+  <div class="chat-head">
+    <div><b>Ask Taxly</b><small id="chat-sub">AI tax assistant · answers use your numbers</small></div>
+    <button id="chat-close" aria-label="Close" style="color:#fff;font-size:1.3rem">×</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-sugg" id="chat-sugg"></div>
+  <form class="chat-form" id="chat-form">
+    <input class="input" id="chat-input" placeholder="Ask anything about your tax…" autocomplete="off" maxlength="1000">
+    <button class="btn btn-primary" type="submit">Send</button>
+  </form>
+</div>
+
+<script src="tax-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

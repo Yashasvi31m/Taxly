@@ -4,7 +4,7 @@
   "description": "Taxly v2 — AI-powered, year-round tax planning for Indian taxpayers (FY 2026-27)",
   "private": true,
   "scripts": {
-    "start": "node server.js",
+    "start": "node dev-server.js",
     "test": "node --test tests/*.test.js"
   },
   "engines": { "node": ">=18" },
